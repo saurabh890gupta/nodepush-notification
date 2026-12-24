@@ -25,11 +25,11 @@ app.use(bodyParser.json());
 
 
 
-const publicVapidKey='BF7_w8t-IHxKLuyqZf2nhnUi0rwbynKnZVv7hohp1SCztyWvBcMZyEauhi-OYnJIbJHts_YpdHSp3Kgc7cNy9eI';
-const privateVapidKey='BkzLeOcaEkdvZGa-YAl17_mhJGI60LB32kohED3WnEk';
+const publicVapidKey=process.env.publicVapidKey;
+const privateVapidKey=process.env.privateVapidKey;
 
 
-webpush.setVapidDetails('mailto:test@test.com',publicVapidKey,privateVapidKey);
+webpush.setVapidDetails('process.env.EMAIL',publicVapidKey,privateVapidKey);
 
 
 app.post('/cromy',(req,res)=>{
@@ -72,14 +72,14 @@ res.status(200).json(vapidKeys);
  var transporter = nodemailer.createTransport({
         service: 'gmail',
           auth: {
-                  user: 'saurabh.gup890@gmail.com',
-                   pass: 'saurabh890'
+                  user: process.env.EMAIL,
+                   pass: process.env.PASSWORD
           }
     });
     
       var mailOptions = {
-                          from: 'saurabh.gup890@gmail.com',
-                          to: 'saurabh.gup890@gmail.com',
+                          from: process.env.EMAIL,
+                          to: req.body.EMAIL,
                           subject: 'Sending Email using Node.js',
                           text: 'you are success fully login!' ,
                           html: '<b>Hello world?</b><br><a href="http://localhost:7000/">My web</a>'
