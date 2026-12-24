@@ -4,7 +4,7 @@ var mongoose=require('mongoose');
 
 
 
-mongoose.connect("mongodb://localhost/helpost", { useNewUrlParser: true });
+mongoose.connect(process.env.DATABASEURL, { useNewUrlParser: true });
 
 mongoose.Promise = global.Promise;
 //Get the default connection
